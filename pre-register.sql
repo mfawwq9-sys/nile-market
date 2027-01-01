@@ -26,7 +26,8 @@ create table if not exists public.pre_registrations (
   priority       integer not null unique check (priority between 1 and 50),
   shop_name      text not null check (char_length(trim(shop_name)) between 2 and 80),
   owner_name     text not null check (char_length(trim(owner_name)) between 2 and 80),
-  whatsapp       text not null unique check (whatsapp ~ '^09[0-9]{8}$'),
+  -- صيغة حفظ الرقم موحدة: 0xxxxxxxxx (10 أرقام، الرقم التاني 1-9: 09 زين/أريبا، 01 سوداني وغيرها)
+  whatsapp       text not null unique check (whatsapp ~ '^0[1-9][0-9]{8}$'),
   state          text not null check (state in (
                    'الخرطوم','الجزيرة','البحر الأحمر','كسلا','القضارف','سنار',
                    'النيل الأزرق','النيل الأبيض','شمال كردفان','جنوب كردفان',
@@ -34,8 +35,10 @@ create table if not exists public.pre_registrations (
                    'شرق دارفور','وسط دارفور','نهر النيل','الشمالية')),
   city           text not null check (char_length(trim(city)) between 1 and 60),
   category       text not null check (category in (
-                   'phones','fashion','perfume','grocery','shoes',
-                   'furniture','accessories','gifts','other')),
+                   'phones','electronics','appliances','fashion','kids','shoes','perfume',
+                   'beauty','pharmacy','grocery','bakery','meat','produce',
+                   'furniture','homeware','hardware','stationery','toys','sports',
+                   'auto','agriculture','jewelry','accessories','gifts','other')),
   products_range text check (products_range in ('1-10','11-30','31-100','100+')),
   consent        boolean not null check (consent = true),
   status         text not null default 'pre_registered'
@@ -50,6 +53,17 @@ create table if not exists public.pre_registrations (
 
 create index if not exists pre_registrations_status_idx
   on public.pre_registrations (status, priority);
+
+-- تحديث القيود لو الجدول موجود من قبل (فئات موسعة + أرقام 01/09):
+alter table public.pre_registrations drop constraint if exists pre_registrations_whatsapp_check;
+alter table public.pre_registrations add constraint pre_registrations_whatsapp_check
+  check (whatsapp ~ '^0[1-9][0-9]{8}$');
+alter table public.pre_registrations drop constraint if exists pre_registrations_category_check;
+alter table public.pre_registrations add constraint pre_registrations_category_check
+  check (category in ('phones','electronics','appliances','fashion','kids','shoes','perfume',
+                   'beauty','pharmacy','grocery','bakery','meat','produce',
+                   'furniture','homeware','hardware','stationery','toys','sports',
+                   'auto','agriculture','jewelry','accessories','gifts','other'));
 
 -- ---------------------------------------------------------------------
 -- 2) RLS: مقفول تماماً على العامة. لا قراءة ولا إدخال مباشر من الصفحة،
@@ -117,13 +131,16 @@ declare
   v_taken integer;
   v_priority integer;
 begin
-  -- تطبيع الرقم: قبول +249 / 249 وتحويلو لصيغة 09xxxxxxxx
+  -- تطبيع الرقم لصيغة الحفظ الموحدة 0xxxxxxxxx:
+  -- نقبل +249 كاملة، أو 10 أرقام بالصفر، أو 9 أرقام من غير صفر (الخانة فيها +249 ثابت).
   v_phone := regexp_replace(coalesce(p_whatsapp, ''), '[^0-9]', '', 'g');
   if v_phone like '249%' and length(v_phone) = 12 then
     v_phone := '0' || substr(v_phone, 4);
+  elsif length(v_phone) = 9 and v_phone ~ '^[1-9]' then
+    v_phone := '0' || v_phone;
   end if;
 
-  if v_phone !~ '^09[0-9]{8}$' then
+  if v_phone !~ '^0[1-9][0-9]{8}$' then
     return jsonb_build_object('ok', false, 'error', 'invalid_phone');
   end if;
   if coalesce(p_consent, false) is not true then
