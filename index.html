@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نيل ماركت — التسجيل المسبق للتجار</title>
+<meta name="description" content="احجز مكانك… السوق بيبدأ بيك. سجّل محلك مسبقاً في نيل ماركت، أول 50 محل أول شهر مجاناً.">
+<meta property="og:title" content="نيل ماركت — احجز مكانك… السوق بيبدأ بيك">
+<meta property="og:description" content="محلك يستاهل يوصل لكل السودان. احجز مكانك من أوائل 50 محل وخد أول شهر مجاناً.">
+<meta property="og:image" content="assets/icon.png">
+<link rel="icon" href="assets/icon.png">
+<script>try{var t=localStorage.getItem('nm_pre_theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+@font-face{font-family:'Kufi';src:url('assets/NotoKufiArabic-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Kufi';src:url('assets/NotoKufiArabic-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:'SansAr';src:url('assets/NotoSansArabic-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'SansAr';src:url('assets/NotoSansArabic-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --emerald-950:#031a12;--emerald-900:#04231a;--emerald-800:#06392a;--emerald-700:#0b4f3a;
+  --emerald:#0a7a55;--emerald-bright:#0a9d6c;--mint:#e7f5ee;
+  --gold:#c9a227;--gold-bright:#e8c34a;--gold-soft:#f3df9e;
+  --cream:#fdf8ec;--paper:#fffdf6;--field:#ffffff;
+  --ink:#12291f;--mut:#5c7268;--line:#e4dcc4;--danger:#b3372a;
+  --shadow:0 24px 60px rgba(2,26,18,.28);--card-shadow:0 14px 36px rgba(6,57,42,.10);
+}
+html[data-theme="dark"]{
+  --cream:#071d15;--paper:#0b2a1f;--field:#0e3326;
+  --ink:#f2ecda;--mut:#a9c2b4;--line:#1e4a38;--mint:#0e3326;
+  --shadow:0 24px 60px rgba(0,0,0,.55);--card-shadow:0 14px 36px rgba(0,0,0,.35);
+}
+html{scroll-behavior:smooth}
+body{font-family:'SansAr',system-ui,sans-serif;color:var(--ink);background:var(--cream);min-height:100dvh;line-height:1.7;overflow-x:hidden;transition:background .3s,color .3s}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.narrow{max-width:640px;margin:0 auto}
+
+/* ===== الشريط العلوي ===== */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;transform:translateY(-110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  background:rgba(4,35,26,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(201,162,39,.35);color:#fff}
+.topbar.show{transform:none}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding-top:9px;padding-bottom:9px}
+.topbar .logo{display:flex;align-items:center;gap:10px;font-family:'Kufi';font-weight:800;font-size:18px}
+.topbar .logo img{width:38px;height:38px;border-radius:11px;border:1.5px solid var(--gold)}
+.topbar .sp{flex:1}
+.topbar .left-chip{background:rgba(232,195,74,.16);border:1px solid rgba(232,195,74,.5);color:var(--gold-soft);
+  border-radius:999px;padding:5px 14px;font-weight:700;font-size:13.5px;white-space:nowrap}
+.topbar .cta{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#2c2103;border:none;cursor:pointer;
+  font-family:'Kufi';font-weight:800;font-size:14.5px;padding:9px 20px;border-radius:999px;transition:transform .12s}
+.topbar .cta:active{transform:scale(.96)}
+@media(max-width:560px){.topbar .left-chip{display:none}}
+
+/* ===== الافتتاحية ===== */
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:52px 18px 0;
+  background:
+    radial-gradient(760px 420px at 88% -8%,rgba(232,195,74,.30),transparent 60%),
+    radial-gradient(640px 460px at 6% 2%,rgba(10,157,108,.38),transparent 60%),
+    linear-gradient(165deg,var(--emerald-800) 0%,var(--emerald-700) 52%,var(--emerald-950) 100%)}
+.dots{position:absolute;top:26px;inset-inline-start:26px;width:92px;height:68px;opacity:.5;
+  background-image:radial-gradient(var(--gold-bright) 2.6px,transparent 3px);background-size:22px 22px}
+.dots.b{inset-inline-start:auto;inset-inline-end:26px;top:auto;bottom:190px;opacity:.3}
+.theme-btn{position:absolute;top:20px;inset-inline-end:20px;z-index:3;width:44px;height:44px;border-radius:14px;cursor:pointer;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);color:var(--gold-soft);display:grid;place-items:center;transition:transform .12s,background .2s}
+.theme-btn:active{transform:scale(.93)}
+.theme-btn .sun{display:none}
+html[data-theme="dark"] .theme-btn .sun{display:block}
+html[data-theme="dark"] .theme-btn .moon{display:none}
+.brand{position:relative;z-index:2}
+.brand .falcon{width:104px;height:104px;border-radius:30px;border:2px solid var(--gold);object-fit:cover;
+  box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 7px rgba(201,162,39,.16)}
+.brand .name{font-family:'Kufi';font-weight:800;font-size:31px;margin-top:14px;line-height:1.3}
+.brand .tag{color:var(--gold-soft);font-weight:700;font-size:15.5px}
+h1{position:relative;z-index:2;font-family:'Kufi';font-weight:800;font-size:clamp(33px,8.6vw,58px);line-height:1.4;margin-top:30px}
+h1 .gold{background:linear-gradient(120deg,var(--gold-soft),var(--gold-bright) 55%,var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{position:relative;z-index:2;font-family:'Kufi';font-weight:700;font-size:clamp(18px,5vw,24px);color:#fff;margin-top:14px}
+.sub{position:relative;z-index:2;max-width:600px;margin:8px auto 0;color:#dcefe4;font-size:clamp(15px,4vw,17.5px)}
+.offer{position:relative;z-index:2;display:inline-flex;align-items:center;gap:9px;margin-top:24px;
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#2c2103;
+  font-family:'Kufi';font-weight:800;font-size:clamp(15px,4.2vw,19px);
+  padding:11px 26px;border-radius:999px;box-shadow:0 14px 32px rgba(201,162,39,.4)}
+.hero-ctas{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.btn-main{display:inline-flex;align-items:center;gap:10px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--emerald-bright),var(--emerald-700));color:#fff;
+  font-family:'Kufi';font-weight:800;font-size:18px;padding:15px 34px;border-radius:16px;
+  box-shadow:0 16px 36px rgba(10,157,108,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .12s,box-shadow .2s}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(10,157,108,.55)}
+.btn-main:active{transform:translateY(1px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:9px;cursor:pointer;background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(255,255,255,.35);color:#fff;font-family:'Kufi';font-weight:700;font-size:16.5px;
+  padding:14px 28px;border-radius:16px;transition:background .2s,transform .12s}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-ghost:active{transform:translateY(1px)}
+.hero-counter{position:relative;z-index:2;margin-top:18px;color:var(--gold-soft);font-weight:700;font-size:15px}
+.hero-counter b{color:#fff;font-family:'Kufi';font-size:18px}
+.stats{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.stat{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;padding:8px 17px;font-weight:700;font-size:14.5px;color:#eaf5ef}
+.stat svg{color:var(--gold-bright);flex:none}
+
+/* الهاتف */
+.phone-zone{position:relative;z-index:2;margin-top:44px;display:flex;justify-content:center}
+.phone{position:relative;width:min(300px,76vw);aspect-ratio:9/19.5;border-radius:44px;background:#0a0f0d;
+  border:3px solid #2b3a33;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 2px rgba(201,162,39,.45);
+  overflow:hidden;margin-bottom:-84px;background:#06392a}
+.phone img{width:100%;height:calc(100% - 30px);margin-top:30px;object-fit:cover;object-position:top;display:block}
+.phone::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:88px;height:22px;
+  background:#0a0f0d;border-radius:999px;z-index:2}
+.float-card{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;text-align:right;
+  background:rgba(255,253,246,.97);color:var(--ink);border:1px solid var(--line);border-radius:16px;
+  padding:11px 15px;box-shadow:0 18px 40px rgba(0,0,0,.35);font-size:13.5px;font-weight:700;line-height:1.45;
+  animation:floaty 5s ease-in-out infinite}
+.float-card small{display:block;color:#5c7268;font-weight:400;font-size:12px}
+.float-card .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--emerald-bright),var(--emerald-700))}
+.float-card.gold .ic{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#2c2103}
+.fc1{top:25%;inset-inline-start:calc(50% - 330px)}
+.fc2{top:63%;inset-inline-end:calc(50% - 330px);animation-delay:1.6s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:860px){.fc1{inset-inline-start:2%}.fc2{inset-inline-end:2%}}
+@media(max-width:560px){.float-card{padding:9px 12px;font-size:12.5px}.float-card .ic{width:32px;height:32px}
+  .fc1{top:23%}.fc2{top:64%}}
+.hero-wave{display:block;width:100%;margin-top:0;position:relative;z-index:1}
+
+/* ===== الأقسام ===== */
+main{background:var(--cream);transition:background .3s}
+section{padding:64px 0 8px}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 34px}
+.sec-head .kicker{display:inline-block;background:var(--mint);color:var(--emerald-700);border:1px solid var(--line);
+  font-weight:800;font-size:13.5px;padding:6px 18px;border-radius:999px}
+html[data-theme="dark"] .sec-head .kicker{color:var(--gold-soft)}
+.sec-head h2{font-family:'Kufi';font-weight:800;font-size:clamp(25px,6vw,36px);line-height:1.45;margin-top:14px;color:var(--ink)}
+.sec-head h2 .gold{color:var(--gold)}
+.sec-head p{color:var(--mut);margin-top:8px;font-size:16px}
+
+/* بطاقة النموذج */
+.form-section{padding-top:118px}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:28px;
+  box-shadow:var(--shadow);padding:32px 26px 34px;transition:background .3s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;border-radius:28px 28px 0 0;
+  background:linear-gradient(90deg,var(--emerald-bright),var(--gold-bright),var(--emerald-bright))}
+.counter{text-align:center}
+.counter .big{font-family:'Kufi';font-weight:800;font-size:22px;color:var(--emerald-700)}
+html[data-theme="dark"] .counter .big{color:#7fd8b4}
+.counter .big b{color:var(--gold);font-size:30px}
+.bar{height:13px;border-radius:99px;background:var(--mint);overflow:hidden;margin:13px 2px 7px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--emerald-bright),var(--gold-bright));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.counter .small{color:var(--mut);font-size:13.5px}
+.preview{display:none;align-items:center;gap:9px;background:#fdf3d7;border:1.5px dashed var(--gold);
+  color:#6b5410;border-radius:14px;padding:11px 15px;font-size:14px;font-weight:700;margin:16px 0 2px}
+html[data-theme="dark"] .preview{background:#2e2a12;color:var(--gold-soft)}
+.preview.on{display:flex}
+.form-progress{display:flex;align-items:center;gap:12px;margin-top:20px;color:var(--mut);font-size:13px;font-weight:700}
+.form-progress .track{flex:1;height:8px;border-radius:99px;background:var(--mint);border:1px solid var(--line);overflow:hidden}
+.form-progress .track i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--emerald),var(--gold));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+form{margin-top:16px;display:grid;gap:16px}
+.field label{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.field label .req{color:var(--danger)}
+.field label .opt{color:var(--mut);font-weight:400;font-size:12.5px}
+input[type=text],input[type=tel],select{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);
+  border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;outline:none;
+  transition:border-color .15s,box-shadow .15s,background .3s;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%230a7a55' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 15px center;padding-left:42px}
+input:focus,select:focus{border-color:var(--emerald);box-shadow:0 0 0 4px rgba(10,122,85,.16)}
+input.err,select.err{border-color:var(--danger);box-shadow:0 0 0 4px rgba(179,55,42,.13)}
+.hint{font-size:12.5px;color:var(--mut);margin-top:5px}
+.hint.bad{color:var(--danger);font-weight:700}
+.hint.good{color:var(--emerald);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:7px;padding:9px 17px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--field);font-weight:700;font-size:14.5px;transition:all .16s;cursor:pointer}
+.chip span svg{color:var(--emerald)}
+.chip input:checked+span{background:linear-gradient(135deg,var(--emerald),var(--emerald-700));color:#fff;border-color:var(--emerald-700);
+  box-shadow:0 9px 20px rgba(10,122,85,.32);transform:translateY(-1px)}
+.chip input:checked+span svg{color:var(--gold-soft)}
+.chip input:focus-visible+span{outline:3px solid rgba(201,162,39,.55);outline-offset:2px}
+.consent{display:flex;gap:11px;align-items:flex-start;background:var(--mint);border:1.5px solid var(--line);
+  border-radius:14px;padding:13px 15px;font-size:14.5px;cursor:pointer;transition:border-color .15s}
+.consent input{width:21px;height:21px;margin-top:3px;accent-color:var(--emerald);flex:none;cursor:pointer}
+.consent.err{border-color:var(--danger);background:#fdf1ef}
+html[data-theme="dark"] .consent.err{background:#331a16}
+.submit{font-family:'Kufi';font-weight:800;font-size:19px;color:#fff;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--emerald-bright),var(--emerald-700));
+  padding:16px;border-radius:16px;box-shadow:0 15px 32px rgba(10,122,85,.35);transition:transform .12s,opacity .12s,box-shadow .2s}
+.submit:hover{transform:translateY(-1px);box-shadow:0 19px 38px rgba(10,122,85,.45)}
+.submit:active{transform:translateY(1px)}
+.submit:disabled{opacity:.55;cursor:wait;transform:none}
+.privacy-note{text-align:center;color:var(--mut);font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px}
+.privacy-note svg{color:var(--emerald);flex:none}
+.formmsg{display:none;border-radius:14px;padding:13px 16px;font-weight:700;font-size:15px;text-align:center}
+.formmsg.bad{display:block;background:#fdf1ef;color:var(--danger);border:1.5px solid #f0c4bd}
+html[data-theme="dark"] .formmsg.bad{background:#331a16;border-color:#6b2d24}
+.state{display:none;text-align:center;padding:16px 4px 6px}
+.state.on{display:block;animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+.state .badge{width:90px;height:90px;margin:6px auto 16px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 28%,#12b57e,var(--emerald-700));color:#fff;
+  box-shadow:0 16px 34px rgba(10,122,85,.4),0 0 0 8px rgba(201,162,39,.18)}
+.state.closed .badge{background:radial-gradient(circle at 32% 28%,#8a6d1c,#5c490e)}
+.state h2{font-family:'Kufi';font-weight:800;font-size:26px;line-height:1.5}
+.state p{color:var(--mut);margin-top:8px;font-size:15.5px;max-width:480px;margin-inline:auto}
+.priority{display:inline-block;margin-top:20px;background:linear-gradient(135deg,var(--gold-bright),var(--gold));
+  color:#2c2103;border-radius:20px;padding:16px 38px;font-family:'Kufi';font-weight:800;
+  box-shadow:0 16px 34px rgba(201,162,39,.4)}
+.priority .n{font-size:46px;line-height:1.2}
+.priority .t{font-size:14px}
+.share-row{margin-top:22px;display:flex;flex-wrap:wrap;gap:11px;justify-content:center}
+.btn-wa{display:inline-flex;align-items:center;gap:9px;background:#1faa59;color:#fff;border:none;cursor:pointer;
+  font-family:'Kufi';font-weight:800;font-size:15.5px;padding:13px 26px;border-radius:14px;
+  box-shadow:0 12px 26px rgba(31,170,89,.35);transition:transform .12s}
+.btn-wa:active{transform:translateY(1px)}
+.btn-copy{display:inline-flex;align-items:center;gap:9px;background:var(--field);color:var(--ink);
+  border:1.5px solid var(--line);cursor:pointer;font-family:'Kufi';font-weight:700;font-size:15.5px;
+  padding:13px 26px;border-radius:14px;transition:transform .12s,border-color .15s}
+.btn-copy:active{transform:translateY(1px)}
+
+/* المزايا */
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.perks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.perks{grid-template-columns:1fr}}
+.perk{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 22px;
+  box-shadow:var(--card-shadow);transition:transform .2s,box-shadow .2s,background .3s}
+.perk:hover{transform:translateY(-4px)}
+.perk .ic{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;color:#fff;margin-bottom:15px;
+  background:linear-gradient(135deg,var(--emerald-bright),var(--emerald-700));box-shadow:0 12px 24px rgba(10,122,85,.3)}
+.perk.gold .ic{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#2c2103;box-shadow:0 12px 24px rgba(201,162,39,.35)}
+.perk b{font-family:'Kufi';font-weight:800;font-size:18px;display:block;line-height:1.5}
+.perk p{color:var(--mut);font-size:14.5px;margin-top:6px}
+
+/* الخطوات */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center;
+  box-shadow:var(--card-shadow);transition:background .3s}
+.step .num{width:52px;height:52px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;
+  font-family:'Kufi';font-weight:800;font-size:21px;color:#2c2103;
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold));box-shadow:0 12px 26px rgba(201,162,39,.4),
+  0 0 0 7px rgba(201,162,39,.15)}
+.step b{font-family:'Kufi';font-weight:800;font-size:18px;display:block}
+.step p{color:var(--mut);font-size:14.5px;margin-top:7px}
+
+/* بعد الحجز */
+.after{background:linear-gradient(160deg,var(--emerald-800),var(--emerald-950));border-radius:28px;color:#eaf5ef;
+  padding:38px 30px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.after::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(520px 300px at 92% -10%,rgba(232,195,74,.25),transparent 60%)}
+.after h2{position:relative;font-family:'Kufi';font-weight:800;font-size:clamp(23px,5.4vw,31px);line-height:1.5}
+.after h2 .gold{color:var(--gold-bright)}
+.after ul{position:relative;list-style:none;margin-top:20px;display:grid;gap:14px}
+.after li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.after li .tick{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;margin-top:2px;
+  background:rgba(232,195,74,.18);border:1px solid rgba(232,195,74,.55);color:var(--gold-bright)}
+
+/* الأسئلة */
+.faq{display:grid;gap:12px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--card-shadow);
+  overflow:hidden;transition:background .3s}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;
+  padding:18px 20px;font-family:'Kufi';font-weight:700;font-size:16.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{margin-inline-start:auto;flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  background:var(--mint);color:var(--emerald-700);transition:transform .3s}
+html[data-theme="dark"] .faq summary .chev{color:var(--gold-soft)}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans{padding:0 20px 19px;color:var(--mut);font-size:15px}
+
+/* شريط أخير */
+.final{margin:64px 0 0;background:linear-gradient(150deg,var(--emerald-700),var(--emerald-950));
+  border-radius:28px;color:#fff;text-align:center;padding:46px 24px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.final::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(560px 300px at 50% -20%,rgba(232,195,74,.32),transparent 62%)}
+.final h2{position:relative;font-family:'Kufi';font-weight:800;font-size:clamp(24px,6vw,34px);line-height:1.5}
+.final p{position:relative;color:#dcefe4;margin-top:9px}
+.final .btn-main{position:relative;margin-top:24px;background:linear-gradient(135deg,var(--gold-bright),var(--gold));
+  color:#2c2103;box-shadow:0 16px 36px rgba(201,162,39,.45)}
+
+footer{text-align:center;padding:38px 16px 40px;color:var(--mut);font-size:14px}
+footer .mark{font-weight:700}
+footer .mark b{color:var(--gold)}
+.wave{display:block;margin:15px auto 0;width:min(420px,86vw)}
+
+/* حركات الدخول */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .float-card{animation:none}
+}
+.spin{display:inline-block;width:19px;height:19px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;
+  border-radius:50%;animation:sp .7s linear infinite;vertical-align:-4px;margin-inline-end:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(min-width:900px){.hero{padding-top:66px}.card{padding:38px 42px 40px}}
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/falcon.jpg" alt="">نيل ماركت</a>
+    <div class="sp"></div>
+    <span class="left-chip" id="topChip">أول 50 محل — أول شهر مجاناً</span>
+    <button class="cta" type="button" data-goto-form>احجز مكانك</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="dots" aria-hidden="true"></div>
+  <div class="dots b" aria-hidden="true"></div>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">
+    <svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    <svg class="sun" width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <div class="brand rv in">
+    <img class="falcon" src="assets/falcon.jpg" alt="صقر نيل سوفت">
+    <div class="name">نيل ماركت</div>
+    <div class="tag">سوق السودان كلو في جيبك</div>
+  </div>
+
+  <h1 class="rv in">احجز مكانك…<br>السوق <span class="gold">بيبدأ بيك</span></h1>
+  <p class="lead rv in d1">محلك يستاهل يوصل لكل السودان</p>
+  <p class="sub rv in d1">عندك محل وبضاعتك جاهزة لكن زبائنك ما بيصلوك؟ سجّل محلك مسبقاً وخليك من أوائل المحلات البتفتح في نيل ماركت، قدام زبائن من كل الولايات.</p>
+
+  <div class="rv in d2"><span class="offer">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="8" width="17" height="4" rx="1" stroke="currentColor" stroke-width="2"/><path d="M5.5 12v8h13v-8M12 8v12M12 8s-4.5.2-4.5-2.4C7.5 3.4 10.6 3.2 12 8zm0 0s4.5.2 4.5-2.4C16.5 3.4 13.4 3.2 12 8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    أول 50 محل — أول شهر مجاناً
+  </span></div>
+
+  <div class="hero-ctas rv in d2">
+    <button class="btn-main" type="button" data-goto-form>
+      احجز مكان محلك
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 4v15m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <a class="btn-ghost" href="#perks">شوف مزايا التاجر</a>
+  </div>
+
+  <p class="hero-counter rv in d3" id="heroCounter">الحجز بالأسبقية، والأماكن محدودة</p>
+
+  <div class="stats rv in d3">
+    <span class="stat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.8" stroke="currentColor" stroke-width="2"/></svg>18 ولاية</span>
+    <span class="stat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8.5 12.3l2.4 2.4 4.6-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>بدون عمولة مبيعات</span>
+    <span class="stat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1121 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>طلبات مرتبة بواتساب</span>
+  </div>
+
+  <div class="phone-zone">
+    <div class="float-card fc1">
+      <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1121 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+      <span>طلب جديد وصلك<small>من زبون قريب من محلك</small></span>
+    </div>
+    <div class="phone">
+      <img src="assets/app-home.jpg" alt="واجهة تطبيق نيل ماركت" loading="lazy">
+    </div>
+    <div class="float-card gold fc2">
+      <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 7h13l3 3-9.5 9.5a2 2 0 01-2.8 0L4 15.8V7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.5" cy="11.5" r="1.8" fill="currentColor"/></svg></span>
+      <span>عروض اليوم<small>منتجاتك قدام كل الزبائن</small></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- النموذج -->
+  <section class="form-section" id="register">
+    <div class="wrap"><div class="narrow">
+      <div class="card rv" aria-live="polite">
+        <div class="counter" id="counterBox">
+          <div class="big" id="counterText">جاري عدّ الأماكن المتبقية…</div>
+          <div class="bar" role="progressbar" aria-label="أماكن التسجيل المسبق المحجوزة" aria-valuemin="0" aria-valuemax="50" id="barBox">
+            <i id="barFill"></i>
+          </div>
+          <div class="small" id="counterSmall">الحجز بالأسبقية، وبمجرد اكتمال 50 محل بيقفل التسجيل المسبق نهائياً.</div>
+        </div>
+
+        <div class="preview" id="previewNote">
+          <span>وضع معاينة للتجربة فقط: الصفحة لسه ما اتربطت بقاعدة البيانات، فالتسجيل هنا ما بيحفظ بيانات حقيقية.</span>
+        </div>
+
+        <div class="form-progress" id="formProgress">
+          <span id="progressText">أكمل بيانات محلك</span>
+          <span class="track"><i id="progressFill"></i></span>
+          <span id="progressPct">0%</span>
+        </div>
+
+        <form id="regForm" novalidate>
+          <div class="field">
+            <label for="shopName">اسم المحل <span class="req">*</span></label>
+            <input type="text" id="shopName" autocomplete="organization" maxlength="80" placeholder="مثال: بوتيك النيل">
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="ownerName">اسم صاحب المحل <span class="req">*</span></label>
+              <input type="text" id="ownerName" autocomplete="name" maxlength="80" placeholder="اسمك الكامل">
+            </div>
+            <div class="field">
+              <label for="whatsapp">رقم الواتساب <span class="req">*</span></label>
+              <input type="tel" id="whatsapp" autocomplete="tel" inputmode="numeric" dir="ltr" style="text-align:right" maxlength="13" placeholder="09xxxxxxxx">
+              <div class="hint" id="waHint">رقم سوداني بيبدأ بـ09، وهو نفس الرقم الحتسجل بيهو في التطبيق عند الإطلاق.</div>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="stateSel">الولاية <span class="req">*</span></label>
+              <select id="stateSel"></select>
+            </div>
+            <div class="field">
+              <label for="citySel">المدينة <span class="req">*</span></label>
+              <select id="citySel"></select>
+            </div>
+          </div>
+          <div class="field" id="cityOtherBox" hidden>
+            <label for="cityOther">اكتب مدينتك <span class="req">*</span></label>
+            <input type="text" id="cityOther" maxlength="60" placeholder="اسم المدينة أو الحي">
+          </div>
+          <div class="field">
+            <label>نشاط المحل <span class="req">*</span></label>
+            <div class="chips" id="catChips" role="radiogroup" aria-label="نشاط المحل"></div>
+            <div class="hint" id="catHint"></div>
+          </div>
+          <div class="field">
+            <label>عندك كم منتج تقريباً؟ <span class="opt">(اختياري)</span></label>
+            <div class="chips" id="prodChips" role="radiogroup" aria-label="عدد المنتجات تقريباً"></div>
+          </div>
+          <label class="consent" id="consentBox">
+            <input type="checkbox" id="consent">
+            <span>موافق يتواصلوا معاي بواتساب عند إطلاق نيل ماركت عشان أفعّل محلي وشهر المجاني.</span>
+          </label>
+          <div class="formmsg" id="formMsg" role="alert"></div>
+          <button class="submit" id="submitBtn" type="submit">احجز مكان محلي</button>
+          <p class="privacy-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            بياناتك محفوظة عندنا وما بتظهر لأي زول، وبنستعملها بس عشان نتواصل معاك عند الإطلاق.
+          </p>
+        </form>
+
+        <div class="state" id="successState">
+          <div class="badge" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5.2L20 6.8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2>تمام يا بطل، مكان محلك اتحجز!</h2>
+          <p id="successText">تسجيلك المسبق وصل وحيتحفظ. عند الإطلاق حنرسل ليك واتساب، تسجل في التطبيق بنفس رقمك، وبيانات محلك بتتعبأ ليك جاهزة وشهرك المجاني بيتفعل بعد اعتماد المحل.</p>
+          <div class="priority">
+            <div class="t">رقم أولويتك</div>
+            <div class="n" id="priorityNum">—</div>
+            <div class="t">من أوائل 50 محل</div>
+          </div>
+          <div class="share-row">
+            <button class="btn-wa" type="button" id="shareWa">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1121 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              شاركها مع تاجر صاحبك
+            </button>
+            <button class="btn-copy" type="button" id="copyLink">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M10 14a5 5 0 007.1 0l2.4-2.4a5 5 0 00-7.1-7.1L11 5.9M14 10a5 5 0 00-7.1 0L4.5 12.4a5 5 0 007.1 7.1L13 18.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span id="copyText">انسخ رابط التسجيل</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="state closed" id="closedState">
+          <div class="badge" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" stroke="#fff" stroke-width="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </div>
+          <h2>اكتمل العدد، التسجيل المسبق اتقفل</h2>
+          <p>أوائل 50 محل حجزوا أماكنهم خلاص. لكن لسه بتقدر تسجل محلك عادي أول ما ينطلق نيل ماركت في المتجر، وخطط الاشتراك بتناسب كل زول. ترقّبونا!</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- المزايا -->
+  <section id="perks">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="kicker">ليه تسجل محلك؟</span>
+        <h2>محلك قدام <span class="gold">السودان كلو</span></h2>
+        <p>نيل ماركت بيجمع العميل والتاجر في مكان واحد، وبيخلي بضاعتك توصل لزبائن ما كانوا حيصلوك براهم.</p>
+      </div>
+      <div class="perks">
+        <div class="perk rv">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.8" stroke="currentColor" stroke-width="2"/></svg></span>
+          <b>زبائن من كل الولايات</b>
+          <p>محلك بيظهر لزبائن الـ18 ولاية، والقريب منك يظهر ليهو أولاً، والبعيد بيشوف إنك بتوصل لولايتو.</p>
+        </div>
+        <div class="perk rv d1">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1121 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          <b>طلبات مرتبة بواتساب</b>
+          <p>الزبون بيجمع طلبو في سلة ويرسلو ليك واتساب جاهز ومنظم، بدون مكالمات ملخبطة ولا أسئلة متكررة.</p>
+        </div>
+        <div class="perk gold rv d2">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 7h13l3 3-9.5 9.5a2 2 0 01-2.8 0L4 15.8V7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.5" cy="11.5" r="1.8" fill="currentColor"/></svg></span>
+          <b>عروض اليوم</b>
+          <p>نزّل عرضك في عروض اليوم وخلي منتجاتك تشد عين كل زبون بيفتح التطبيق، بعدّاد ووقت انتهاء واضح.</p>
+        </div>
+        <div class="perk rv">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M7 7.5c0-1.7 2.2-2.6 5-2.6s5 1 5 2.6-1.8 2.4-5 3-5 1.4-5 3 2.2 2.6 5 2.6 5-1 5-2.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <b>بدون عمولة على المبيعات</b>
+          <p>ما بناخد منك نسبة من بيعك. اشتراك شهري واضح بخطط تناسب المحل الصغير والكبير.</p>
+        </div>
+        <div class="perk rv d1">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <b>لوحة تحكم لمحلك</b>
+          <p>منتجاتك ومخزونك وطلباتك وتقييمات زبائنك في مكان واحد، وتنبيهات قبل ما يخلص مخزونك.</p>
+        </div>
+        <div class="perk gold rv d2">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="8" width="17" height="4" rx="1" stroke="currentColor" stroke-width="2"/><path d="M5.5 12v8h13v-8M12 8v12M12 8s-4.5.2-4.5-2.4C7.5 3.4 10.6 3.2 12 8zm0 0s4.5.2 4.5-2.4C16.5 3.4 13.4 3.2 12 8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          <b>أول شهر مجاناً</b>
+          <p>لأوائل 50 محل بس. احجز مكانك هسّي وابدأ شهرك المجاني أول ما يتفعل محلك عند الإطلاق.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الخطوات -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="kicker">كيف بيشتغل؟</span>
+        <h2>تلاتة خطوات <span class="gold">ومحلك جاهز</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step rv"><div class="num">1</div><b>احجز مكانك هسّي</b>
+          <p>عبّي بيانات محلك في دقيقة واحدة، وخد رقم أولويتك من أوائل 50 محل قبل ما يقفل التسجيل.</p></div>
+        <div class="step rv d1"><div class="num">2</div><b>نرسل ليك عند الإطلاق</b>
+          <p>أول ما ينزل نيل ماركت في المتجر بنتواصل معاك بواتساب على نفس رقمك المسجل بيهو.</p></div>
+        <div class="step rv d2"><div class="num">3</div><b>فعّل محلك وشهرك المجاني</b>
+          <p>سجل في التطبيق بنفس الرقم، بيانات محلك بتتعبأ ليك جاهزة، وبعد اعتماد المحل بيبدأ شهرك المجاني.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بعد الحجز -->
+  <section>
+    <div class="wrap"><div class="narrow">
+      <div class="after rv">
+        <h2>شنو بيحصل <span class="gold">بعد ما تحجز؟</span></h2>
+        <ul>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5.2L20 6.8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>مكانك ورقم أولويتك بيتحفظوا باسم محلك ورقم واتسابك، وما في زول بياخد مكانك.</span></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5.2L20 6.8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>عند الإطلاق بتوصلك رسالة واتساب فيها رابط التطبيق وخطوات تفعيل محلك.</span></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5.2L20 6.8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>بتسجل في التطبيق بنفس الرقم، فبيانات محلك بتظهر ليك جاهزة وما بتكتبها من أول وجديد.</span></li>
+          <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5.2L20 6.8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>بعد اعتماد محلك وإضافة منتجاتك بصور واضحة، بيبدأ شهرك المجاني ومحلك بيفتح للزبائن.</span></li>
+        </ul>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- الأسئلة -->
+  <section id="faq">
+    <div class="wrap"><div class="narrow">
+      <div class="sec-head rv">
+        <span class="kicker">أسئلة بتتكرر</span>
+        <h2>قبل ما تحجز، <span class="gold">اعرف دي</span></h2>
+      </div>
+      <div class="faq">
+        <details class="rv">
+          <summary>هل التسجيل المسبق مجاني؟<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+          <p class="ans">أيوه، التسجيل المسبق مجاني تماماً وما بيطلب منك أي دفع. هو بس بيحجز مكانك ورقم أولويتك من أوائل 50 محل.</p>
+        </details>
+        <details class="rv">
+          <summary>متين الإطلاق؟<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+          <p class="ans">نيل ماركت جايي قريباً وحيتوفر في المتجر. أول ما ينطلق بنرسل ليك واتساب على رقمك المسجل، فما حيفوتك شي.</p>
+        </details>
+        <details class="rv">
+          <summary>الشهر المجاني كيف بيتفعل؟<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+          <p class="ans">بعد الإطلاق بتسجل في التطبيق بنفس رقم الواتساب، وبيانات محلك بتتعبأ جاهزة. بعد اعتماد محلك وإضافة منتجاتك الحقيقية بصور واضحة بيبدأ شهرك المجاني، وبعدو بتختار خطة الاشتراك البتناسبك لو حبيت تكمل.</p>
+        </details>
+        <details class="rv">
+          <summary>بياناتي محفوظة؟<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+          <p class="ans">أيوه. بيانات التسجيل المسبق ما بتظهر لأي زول في الصفحة ولا براها، وبنستعملها بس عشان نتواصل معاك عند الإطلاق ونجهز محلك.</p>
+        </details>
+        <details class="rv">
+          <summary>لو اكتملوا الـ50 محل قبل ما أسجل؟<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+          <p class="ans">التسجيل المسبق بيقفل نهائياً، لكن لسه بتقدر تسجل محلك عادي أول ما ينطلق التطبيق في المتجر وتختار من خطط الاشتراك البتناسب كل زول.</p>
+        </details>
+      </div>
+
+      <div class="final rv">
+        <h2>الأماكن بتتملي… ومكانك بيناتهم؟</h2>
+        <p>احجز هسّي في دقيقة، وخلي السوق يبدأ بيك.</p>
+        <button class="btn-main" type="button" data-goto-form>احجز مكان محلك</button>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="mark">نيل سوفت للبرمجيات <b>©NSW-249</b> — أم درمان، السودان</div>
+  <div>نيل ماركت — قريباً… فترقبوا</div>
+  <svg class="wave" viewBox="0 0 420 22" fill="none" aria-hidden="true">
+    <path d="M2 8c40-7 70 7 110 0s70-7 110 0 70 7 110 0 60-6 86-2" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/>
+    <path d="M2 17c40-7 70 7 110 0s70-7 110 0 70 7 110 0 60-6 86-2" stroke="#0a9d6c" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  </svg>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+var CAP=50;
+var STATES=[
+ ['الخرطوم',['أم درمان','الخرطوم','بحري','شرق النيل','أم بدة','كرري']],
+ ['الجزيرة',['ود مدني','الحصاحيصا','المناقل','رفاعة','الكاملين']],
+ ['البحر الأحمر',['بورتسودان','سواكن','طوكر','حلايب']],
+ ['كسلا',['كسلا','حلفا الجديدة','أروما','خشم القربة']],
+ ['القضارف',['القضارف','الفاو','القلابات','دوكة']],
+ ['سنار',['سنار','سنجة','الدندر','السوكي']],
+ ['النيل الأزرق',['الدمازين','الروصيرص','الكرمك','باو']],
+ ['النيل الأبيض',['كوستي','ربك','الدويم','القطينة']],
+ ['شمال كردفان',['الأبيض','أم روابة','بارا','الرهد']],
+ ['جنوب كردفان',['كادقلي','الدلنج','أبو جبيهة','تلودي']],
+ ['غرب كردفان',['الفولة','النهود','بابنوسة','المجلد']],
+ ['شمال دارفور',['الفاشر','كتم','كبكابية','مليط']],
+ ['جنوب دارفور',['نيالا','كاس','برام','عد الفرسان']],
+ ['غرب دارفور',['الجنينة','زالنجي','كرينك','هبيلا']],
+ ['شرق دارفور',['الضعين','أبو كارنكا','عديلة','يس']],
+ ['وسط دارفور',['زالنجي','نيرتتي','وادي صالح','مكجر']],
+ ['نهر النيل',['عطبرة','الدامر','شندي','بربر','أبو حمد']],
+ ['الشمالية',['دنقلا','حلفا','الدبة','مروي','كريمة']]];
+var ICONS={
+ phones:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ fashion:'<path d="M9 4L4 7l2 3 2-1v11h8V9l2 1 2-3-5-3a3 3 0 01-6 0z"/>',
+ perfume:'<path d="M10 3h4M10.5 3v3h3V3M8 21v-9a4 4 0 014-4 4 4 0 014 4v9z"/><path d="M8 21h8"/>',
+ grocery:'<path d="M4 9l1.5-4h13L20 9M4 9h16M4 9l1 11h14l1-11M9.5 13.5h5"/>',
+ shoes:'<path d="M3 17V9l6 2 4 3h8v3zM3 20h18"/>',
+ furniture:'<path d="M5 11V7a3 3 0 013-3h8a3 3 0 013 3v4M3 13a2 2 0 014 0v1h10v-1a2 2 0 014 0v4H3zM6 20v-3M18 20v-3"/>',
+ accessories:'<circle cx="12" cy="14" r="6"/><path d="M9 8l3-4 3 4M9.5 8h5"/>',
+ gifts:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5.5 12v8h13v-8M12 8v12M12 8s-4.5.2-4.5-2.4C7.5 3.4 10.6 3.2 12 8zm0 0s4.5.2 4.5-2.4C16.5 3.4 13.4 3.2 12 8z"/>',
+ other:'<path d="M4 7h13l3 3-9.5 9.5a2 2 0 01-2.8 0L4 15.8V7z"/><circle cx="8.5" cy="11.5" r="1.8"/>'};
+var CATS=[['phones','هواتف'],['fashion','أزياء'],['perfume','عطور'],['grocery','بقالة'],
+ ['shoes','أحذية'],['furniture','أثاث'],['accessories','إكسسوار'],['gifts','هدايا'],['other','نشاط تاني']];
+var PRODS=[['1-10','1 – 10'],['11-30','11 – 30'],['31-100','31 – 100'],['100+','أكتر من 100']];
+
+var cfg=window.NILE_MARKET_CONFIG||{};
+var LIVE=!!(cfg.supabaseUrl&&cfg.supabaseAnonKey);
+var params=new URLSearchParams(location.search);
+var $=function(id){return document.getElementById(id)};
+var form=$('regForm'),msg=$('formMsg'),btn=$('submitBtn');
+var taken=null;
+
+/* الوضع الليلي */
+$('themeBtn').addEventListener('click',function(){
+  var next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=next;
+  try{localStorage.setItem('nm_pre_theme',next);}catch(e){}
+});
+
+/* الشريط العلوي */
+var topbar=$('topbar');
+addEventListener('scroll',function(){
+  topbar.classList.toggle('show',scrollY>window.innerHeight*0.72);
+},{passive:true});
+
+/* الذهاب للنموذج */
+document.querySelectorAll('[data-goto-form]').forEach(function(b){
+  b.addEventListener('click',function(){
+    $('register').scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){var f=$('shopName');if(f&&form.style.display!=='none')f.focus({preventScroll:true});},750);
+  });
+});
+
+/* حركات الدخول */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.12});
+  document.querySelectorAll('.rv:not(.in)').forEach(function(el){io.observe(el);});
+}else{
+  document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});
+}
+
+function fillSelect(sel,items,placeholder){
+  sel.innerHTML='';
+  var o=document.createElement('option');o.value='';o.textContent=placeholder;sel.appendChild(o);
+  items.forEach(function(v){var op=document.createElement('option');op.value=v;op.textContent=v;sel.appendChild(op)});
+}
+fillSelect($('stateSel'),STATES.map(function(s){return s[0]}),'اختار الولاية');
+fillSelect($('citySel'),[],'اختار الولاية أول');
+$('stateSel').addEventListener('change',function(){
+  var st=STATES.filter(function(s){return s[0]===$('stateSel').value})[0];
+  fillSelect($('citySel'),st?st[1].concat(['مدينة أخرى…']):[],st?'اختار المدينة':'اختار الولاية أول');
+  $('cityOtherBox').hidden=true;$('cityOther').value='';
+  updateProgress();
+});
+$('citySel').addEventListener('change',function(){
+  $('cityOtherBox').hidden=$('citySel').value!=='مدينة أخرى…';
+  if(!$('cityOtherBox').hidden)$('cityOther').focus();
+  updateProgress();
+});
+function chips(box,name,items,withIcons){
+  items.forEach(function(it){
+    var lab=document.createElement('label');lab.className='chip';
+    var inp=document.createElement('input');inp.type='radio';inp.name=name;inp.value=it[0];
+    var sp=document.createElement('span');
+    if(withIcons&&ICONS[it[0]]){
+      sp.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+ICONS[it[0]]+'</svg>';
+    }
+    sp.appendChild(document.createTextNode(it[1]));
+    lab.appendChild(inp);lab.appendChild(sp);box.appendChild(lab);
+    inp.addEventListener('change',updateProgress);
+  });
+}
+chips($('catChips'),'category',CATS,true);
+chips($('prodChips'),'products',PRODS,false);
+
+/* تقدم تعبئة النموذج */
+function normPhone(v){
+  var d=String(v||'').replace(/[^\d]/g,'');
+  if(d.indexOf('249')===0&&d.length===12)d='0'+d.slice(3);
+  return d;
+}
+function updateProgress(){
+  var city=$('citySel').value==='مدينة أخرى…'?$('cityOther').value.trim():$('citySel').value;
+  var checks=[
+    $('shopName').value.trim().length>=2,
+    $('ownerName').value.trim().length>=2,
+    /^09\d{8}$/.test(normPhone($('whatsapp').value)),
+    !!$('stateSel').value,
+    !!city,
+    !!form.querySelector('input[name=category]:checked'),
+    $('consent').checked
+  ];
+  var done=checks.filter(Boolean).length;
+  var pct=Math.round(done/checks.length*100);
+  $('progressFill').style.width=pct+'%';
+  $('progressPct').textContent=pct+'%';
+  $('progressText').textContent=pct===100?'تمام، بياناتك اكتملت':'أكمل بيانات محلك';
+}
+['shopName','ownerName','whatsapp','cityOther'].forEach(function(id){
+  $(id).addEventListener('input',updateProgress);
+});
+$('consent').addEventListener('change',updateProgress);
+updateProgress();
+
+function syncCounters(t){
+  var remaining=Math.max(0,CAP-t);
+  if(remaining>0){
+    $('heroCounter').innerHTML='باقي <b>'+remaining+'</b> مكان بس من '+CAP+' — الحجز بالأسبقية';
+    $('topChip').textContent='باقي '+remaining+' مكان من '+CAP;
+  }else{
+    $('heroCounter').textContent='اكتملت الأماكن، التسجيل المسبق اتقفل';
+    $('topChip').textContent='اكتمل العدد';
+  }
+}
+function showCounter(t){
+  taken=t;
+  var remaining=Math.max(0,CAP-t);
+  $('barFill').style.width=Math.min(100,t/CAP*100)+'%';
+  $('barBox').setAttribute('aria-valuenow',Math.min(t,CAP));
+  syncCounters(t);
+  if(remaining>0){
+    $('counterText').innerHTML='باقي <b>'+remaining+'</b> مكان بس من '+CAP;
+    $('counterSmall').textContent='اتحجز '+t+' مكان لحدي هسّي. الحجز بالأسبقية، وبمجرد اكتمال '+CAP+' محل بيقفل التسجيل المسبق نهائياً.';
+  }else{
+    $('counterText').innerHTML='اكتملت الأماكن الـ'+CAP;
+    $('counterSmall').textContent='التسجيل المسبق اتقفل. شكراً لكل المحلات الحجزت من بدري!';
+    showClosed();
+  }
+}
+function showClosed(){
+  form.style.display='none';
+  $('formProgress').style.display='none';
+  $('successState').classList.remove('on');
+  $('closedState').classList.add('on');
+}
+function showSuccess(priority){
+  form.style.display='none';
+  $('formProgress').style.display='none';
+  $('closedState').classList.remove('on');
+  $('successState').classList.add('on');
+  $('priorityNum').textContent=priority;
+  if(taken!==null){
+    var t=Math.min(CAP,Math.max(taken,priority));taken=t;
+    $('barFill').style.width=(t/CAP*100)+'%';
+    $('barBox').setAttribute('aria-valuenow',t);
+    syncCounters(t);
+    $('counterText').innerHTML=t<CAP?('باقي <b>'+(CAP-t)+'</b> مكان بس من '+CAP):'اكتملت الأماكن الـ'+CAP;
+    $('counterSmall').textContent=t<CAP
+      ?('اتحجز '+t+' مكان لحدي هسّي، وانت واحد منهم.')
+      :'وانت آخر من حجز مكانو، مبروك!';
+  }
+  document.querySelector('.card').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* مشاركة بعد النجاح */
+function shareText(){
+  return 'أنا حجزت مكان محلي في نيل ماركت، سوق السودان كلو في جيبك. أول 50 محل أول شهر مجاناً، احجز مكانك قبل ما يقفل التسجيل: '+location.href.split('?')[0];
+}
+$('shareWa').addEventListener('click',function(){
+  window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank');
+});
+$('copyLink').addEventListener('click',function(){
+  var url=location.href.split('?')[0];
+  function done(){$('copyText').textContent='اتنسخ الرابط';setTimeout(function(){$('copyText').textContent='انسخ رابط التسجيل';},2200);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(function(){});
+  }
+});
+
+function rpc(fn,body){
+  return fetch(cfg.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{
+    method:'POST',
+    headers:{'apikey':cfg.supabaseAnonKey,'Authorization':'Bearer '+cfg.supabaseAnonKey,'Content-Type':'application/json'},
+    body:JSON.stringify(body||{})
+  }).then(function(r){
+    return r.json().catch(function(){return null}).then(function(j){
+      if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status));
+      return j;
+    });
+  });
+}
+function loadCounter(){
+  if(!LIVE){
+    $('previewNote').classList.add('on');
+    var demo=parseInt(params.get('demo')||'',10);
+    if(params.get('full')==='1')demo=CAP;
+    if(isNaN(demo))demo=0;
+    showCounter(Math.max(0,Math.min(CAP,demo)));
+    return;
+  }
+  rpc('pre_register_count').then(function(j){
+    var t=(j&&typeof j.taken==='number')?j.taken:0;
+    showCounter(t);
+  }).catch(function(){
+    $('counterText').textContent='احجز مكانك من أوائل '+CAP+' محل';
+    $('counterSmall').textContent='الحجز بالأسبقية، وبمجرد اكتمال '+CAP+' محل بيقفل التسجيل المسبق نهائياً.';
+  });
+}
+loadCounter();
+
+function fieldErr(id,bad){$(id).classList.toggle('err',!!bad);return !bad}
+function setMsg(t){msg.textContent=t||'';msg.className='formmsg'+(t?' bad':'')}
+
+form.addEventListener('submit',function(e){
+  e.preventDefault();setMsg('');
+  var shop=$('shopName').value.trim(),owner=$('ownerName').value.trim(),
+      wa=normPhone($('whatsapp').value),state=$('stateSel').value,
+      city=$('citySel').value==='مدينة أخرى…'?$('cityOther').value.trim():$('citySel').value,
+      cat=(form.querySelector('input[name=category]:checked')||{}).value||'',
+      prod=(form.querySelector('input[name=products]:checked')||{}).value||null,
+      consent=$('consent').checked;
+  var ok=true,firstBad=null;
+  function check(id,valid){var r=fieldErr(id,!valid);if(!r&&!firstBad)firstBad=$(id);return r;}
+  ok=check('shopName',shop.length>=2)&&ok;
+  ok=check('ownerName',owner.length>=2)&&ok;
+  var waOk=/^09\d{8}$/.test(wa);
+  ok=check('whatsapp',waOk)&&ok;
+  var wh=$('waHint');
+  wh.textContent=waOk?'تمام، دا الرقم الحنرسل ليهو عند الإطلاق.':'اكتب رقم واتساب سوداني صحيح بيبدأ بـ09 وطولو 10 أرقام.';
+  wh.className='hint '+(waOk?'good':'bad');
+  ok=check('stateSel',!!state)&&ok;
+  ok=check('citySel',!!city)&&ok;
+  if($('citySel').value==='مدينة أخرى…')ok=check('cityOther',!!city)&&ok;
+  $('catHint').textContent=cat?'':'اختار نشاط محلك عشان نعرف نجهز ليك شنو.';
+  $('catHint').className='hint'+(cat?'':' bad');
+  if(!cat)ok=false;
+  $('consentBox').classList.toggle('err',!consent);
+  if(!consent)ok=false;
+  if(!ok){
+    setMsg('في خانات ناقصة أو محتاجة تصليح، راجعها فوق وحاول تاني.');
+    if(firstBad)firstBad.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  btn.disabled=true;
+  btn.innerHTML='<span class="spin"></span>جاري حجز مكانك…';
+  function done(){btn.disabled=false;btn.textContent='احجز مكان محلي'}
+
+  if(!LIVE){
+    setTimeout(function(){
+      done();
+      var next=(taken||0)+1;
+      if(next>CAP){showCounter(CAP);return}
+      showSuccess(next);
+    },700);
+    return;
+  }
+  rpc('pre_register_trader',{
+    p_shop_name:shop,p_owner_name:owner,p_whatsapp:wa,p_state:state,p_city:city,
+    p_category:cat,p_products_range:prod,p_consent:consent
+  }).then(function(j){
+    done();
+    if(j&&j.ok){showSuccess(j.priority);return}
+    var code=j&&j.error;
+    if(code==='full'){showCounter(CAP);return}
+    if(code==='duplicate'){setMsg('الرقم دا مسجل مسبقاً خلاص، مكانك محجوز من قبل. ما محتاج تسجل تاني.');return}
+    if(code==='invalid_phone'){setMsg('رقم الواتساب ما صحيح، اكتبو بيبدأ بـ09 وطولو 10 أرقام.');return}
+    setMsg('ما قدرنا نكمل الحجز هسّي، جرّب تاني بعد شوية.');
+  }).catch(function(){
+    done();
+    setMsg('الاتصال قطع قبل ما يصلنا تسجيلك. اتأكد من النت وحاول تاني، مكانك لسه ما اتحجز.');
+  });
+});
+['shopName','ownerName','whatsapp','stateSel','citySel','cityOther'].forEach(function(id){
+  $(id).addEventListener('input',function(){$(id).classList.remove('err')});
+  $(id).addEventListener('change',function(){$(id).classList.remove('err')});
+});
+$('consent').addEventListener('change',function(){$('consentBox').classList.remove('err')});
+})();
+</script>
+</body>
+</html>
